@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Nuevo Movimiento</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Producto</mat-label>
+    <mat-select [(ngModel)]="idProducto">
+      <mat-option *ngFor="let p of productos()" [value]="p.idProducto">{{ p.nombre }} (stock: {{ p.stock }})</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Tipo</mat-label>
+    <mat-select [(ngModel)]="tipo">
+      <mat-option value="ENTRADA">Entrada</mat-option>
+      <mat-option value="SALIDA">Salida</mat-option>
+      <mat-option value="AJUSTE">Ajuste</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Cantidad</mat-label>
+    <input matInput type="number" min="1" [(ngModel)]="cantidad" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Observación</mat-label>
+    <textarea matInput [(ngModel)]="observacion"></textarea>
+  </mat-form-field>
+
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="!esValido || guardando()" (click)="guardar()">
+    {{ guardando() ? 'Guardando…' : 'Registrar' }}
+  </button>
+</mat-dialog-actions>

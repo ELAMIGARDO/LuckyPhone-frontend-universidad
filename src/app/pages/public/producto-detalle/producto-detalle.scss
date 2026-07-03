@@ -1,0 +1,7 @@
+h1 { margin-bottom: 24px; }
+
+mat-card mat-card-content {
+  padding: 24px !important;
+  p { color: var(--text-secondary); margin-bottom: 8px; }
+  strong { color: var(--text-primary); }
+}

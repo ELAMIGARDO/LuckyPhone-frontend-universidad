@@ -1,0 +1,31 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>{{ editId ? 'Editar' : 'Nuevo' }} Proveedor</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      <mat-form-field appearance="outline">
+        <mat-label>Empresa</mat-label>
+        <input matInput formControlName="nombreEmpresa" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="telefono" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Dirección</mat-label>
+        <input matInput formControlName="direccion" />
+      </mat-form-field>
+
+      <mat-slide-toggle formControlName="estado">Activo</mat-slide-toggle>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit">Guardar</button>
+        <button mat-button type="button" routerLink="/panel/proveedores">Cancelar</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

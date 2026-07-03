@@ -1,0 +1,58 @@
+<h1>Nueva Venta</h1>
+
+<mat-card>
+  <mat-card-content>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de comprobante</mat-label>
+        <mat-select [(ngModel)]="tipoComprobante">
+          <mat-option value="BOLETA">Boleta</mat-option>
+          <mat-option value="FACTURA">Factura</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Método de pago</mat-label>
+        <mat-select [(ngModel)]="idMetodoPago">
+          <mat-option *ngFor="let m of metodosPago()" [value]="m.idMetodoPago">{{ m.nombre }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <h3>Productos</h3>
+    <div class="linea" *ngFor="let linea of lineas; let i = index">
+      <mat-form-field appearance="outline" class="producto">
+        <mat-label>Producto</mat-label>
+        <mat-select [(ngModel)]="linea.producto">
+          <mat-option *ngFor="let p of productos()" [value]="p">{{ p.nombre }} — {{ p.precio | currency }} (stock: {{ p.stock }})</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="cantidad">
+        <mat-label>Cantidad</mat-label>
+        <input matInput type="number" min="1" [(ngModel)]="linea.cantidad" />
+      </mat-form-field>
+
+      <span class="subtotal">{{ subtotal(linea) | currency }}</span>
+
+      <button mat-icon-button color="warn" (click)="quitarLinea(i)" [disabled]="lineas.length === 1">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+
+    <button mat-stroked-button (click)="agregarLinea()">
+      <mat-icon>add</mat-icon> Agregar producto
+    </button>
+
+    <div class="total">Total: {{ total | currency }}</div>
+
+    <p class="error" *ngIf="error()">{{ error() }}</p>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" [disabled]="!esValida || guardando()" (click)="guardar()">
+        {{ guardando() ? 'Guardando…' : 'Registrar venta' }}
+      </button>
+      <button mat-button type="button" routerLink="/panel/ventas">Cancelar</button>
+    </div>
+  </mat-card-content>
+</mat-card>

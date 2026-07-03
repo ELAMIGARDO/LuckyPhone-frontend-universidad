@@ -1,0 +1,48 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Lucky Phone{{ auth.isAdmin() ? ' - Admin' : ' - Panel' }}</span>
+  <span class="spacer"></span>
+  <span class="user-info">{{ auth.nombre() }}</span>
+  <button mat-icon-button (click)="auth.logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-drawer-container class="drawer-container">
+  <mat-drawer #drawer [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
+    <mat-nav-list>
+      <a mat-list-item *ngIf="auth.isAdmin()" routerLink="/panel/dashboard" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>dashboard</mat-icon> Dashboard
+      </a>
+      <a mat-list-item routerLink="/panel/productos" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>inventory_2</mat-icon> Productos
+      </a>
+      <a mat-list-item *ngIf="auth.isAdmin()" routerLink="/panel/categorias" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>category</mat-icon> Categorías
+      </a>
+      <a mat-list-item *ngIf="auth.isAdmin()" routerLink="/panel/proveedores" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>local_shipping</mat-icon> Proveedores
+      </a>
+      <a mat-list-item *ngIf="auth.isAdmin()" routerLink="/panel/usuarios" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>people</mat-icon> Usuarios
+      </a>
+      <a mat-list-item routerLink="/panel/ventas" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>point_of_sale</mat-icon> Ventas
+      </a>
+      <a mat-list-item routerLink="/panel/inventario" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>warehouse</mat-icon> Inventario
+      </a>
+      <a mat-list-item *ngIf="auth.isAdmin()" routerLink="/panel/metodos-pago" routerLinkActive="active-link" (click)="closeIfMobile(drawer)">
+        <mat-icon>payments</mat-icon> Métodos de Pago
+      </a>
+    </mat-nav-list>
+  </mat-drawer>
+
+  <mat-drawer-content>
+    <div class="content">
+      <router-outlet />
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

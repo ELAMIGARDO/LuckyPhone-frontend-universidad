@@ -1,0 +1,50 @@
+<h1>Dashboard</h1>
+
+<div class="dashboard-grid">
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon>inventory_2</mat-icon>
+      <div class="info">
+        <span class="label">Productos</span>
+        <span class="value">{{ totalProductos() ?? '--' }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon>point_of_sale</mat-icon>
+      <div class="info">
+        <span class="label">Ventas Totales</span>
+        <span class="value">{{ totalVentas() ?? '--' }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon>people</mat-icon>
+      <div class="info">
+        <span class="label">Usuarios</span>
+        <span class="value">{{ totalUsuarios() ?? '--' }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <mat-icon>warning</mat-icon>
+      <div class="info">
+        <span class="label">Stock Bajo</span>
+        <span class="value">{{ stockBajo() ?? '--' }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<mat-card class="welcome-card">
+  <mat-card-content>
+    <h2>Bienvenido al panel de administración</h2>
+    <p>Gestiona tu tienda Lucky Phone desde aquí.</p>
+  </mat-card-content>
+</mat-card>

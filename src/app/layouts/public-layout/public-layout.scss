@@ -1,0 +1,17 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.content {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 64px);
+  background: var(--bg-primary);
+}
+
+@media (max-width: 599px) {
+  .content {
+    padding: 16px;
+  }
+}

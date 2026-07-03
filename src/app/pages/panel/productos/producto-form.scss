@@ -1,0 +1,17 @@
+form { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+
+.row {
+  display: flex;
+  gap: 16px;
+  mat-form-field { flex: 1; }
+}
+
+.error {
+  color: var(--warn, #f44336);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
